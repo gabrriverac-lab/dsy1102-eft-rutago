@@ -14,3 +14,4 @@ public interface PasajeroDAO {
     void eliminar (Pasajero pasajero) throws PersistenciaException;
 
 }
+
