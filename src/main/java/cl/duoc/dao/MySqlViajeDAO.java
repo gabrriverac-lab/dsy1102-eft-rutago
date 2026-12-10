@@ -5,8 +5,6 @@ import cl.duoc.model.Viaje;
 import cl.duoc.model.ViajeEstandar;
 import cl.duoc.model.ViajePrioritario;
 import cl.duoc.model.ViajeVan;
-
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -39,6 +37,35 @@ public class MySqlViajeDAO implements ViajeDAO {
                              tiempo_max_espera = ?, cantidad, metodo_pago = ?, requiere_ayuda_carga = ?
             WHERE id_viaje = ?
             """;
+
+    @Override
+    public List<Viaje> obtenerTodos() throws PersistenciaException {
+        List<Viaje> lista = new ArrayList<>();
+        try(Connection c =  ConexionBD.getConnection();
+            PreparedStatement s = c.prepareStatement(SQL_OBTENER);
+            ResultSet r = s.executeQuery()){
+            while(r.next()){
+                String id = r.getString("id_viaje");
+                String rut = r.getString("rut_pasajero");
+                double km = r.getDouble("distancia_km");
+                String destino = r.getString("destino");
+                Viaje v = switch (r.getString("tipo")){
+                    case ViajeEstandar.TIPO -> new ViajeEstandar(id, rut, km, destino,
+                            r.getInt("cantidad_pasajeros"), r.getString("metodo_pago"));
+                    case ViajePrioritario.TIPO -> new ViajePrioritario(id, rut, km, destino,
+                            r.getString("nivel_urgencia"), r.getInt("tiempo_max_espera"));
+                    case ViajeVan.TIPO -> new ViajeVan(id, rut, km, destino,
+                            r.getInt("cantidad_maletas"), r.getBoolean("requiere_ayuda_carga"));
+                    default -> throw new SQLException("tipo de viaje desconocido");
+                };
+                v.setEstados(r.getString("estado"));
+                lista.add(v);
+            }
+            return lista;
+        }catch (SQLException | IllegalArgumentException e ){
+            throw new PersistenciaException("No fue posible encontrar los viajes", e);
+        }
+    }
 
 
 }
