@@ -87,6 +87,43 @@ public class MySqlViajeDAO implements ViajeDAO {
         }
     }
 
+    @Override
+    public void actualizar(Viaje v) throws PersistenciaException {
+        try(Connection c = ConexionBD.getConnection();
+            PreparedStatement s = c.prepareStatement(SQL_ACTUALIZAR)){
+            s.setDouble(1, v.getDistanciaKm());
+            s.setString(2, v.getDestino());
+            s.setString(3, v.getEstado());
+            asignarDatosDelTipo(s, v , 4);
+            s.setString(10, v.getId());
+            s.executeUpdate();
+        }catch (SQLException e){
+            throw new PersistenciaException("No se pudo actualizar el viaje.", e);
+        }
+    }
+
+    @Override
+    public void eliminar(String id) throws PersistenciaException {
+        try(Connection c = ConexionBD.getConnection();
+            PreparedStatement s = c.prepareStatement("DELETE FROM viaje WHERE id_viaje = ?")){
+            s.setString(1, id);
+            s.executeUpdate();
+        }catch (SQLException e){
+            throw new PersistenciaException("No se pudo eliminar el viaje.", e);
+        }
+    }
+
+    @Override
+    public long contarPasajeros(String rut) throws PersistenciaException {
+        return contar("SELECT COUNT(*) FROM viaje WHERE rut_pasajero = ?", rut);
+    }
+
+    @Override
+    public long contarActivosPorTipos(String tipo) throws PersistenciaException {
+        return contar("SELECT COUNT (*) FROM viaje v JOIN tipo_viaje t ON v,id_tipo = t-id_tipo"+
+                        "WHERE t.descripcion = ? AND v.estado <> 'Finalizado", tipo);
+    }
+
 
 private void asignarDatosDelTipo(PreparedStatement s, Viaje v, int desde) throws SQLException{
         s.setNull(desde, Types.INTEGER);
@@ -107,6 +144,19 @@ private void asignarDatosDelTipo(PreparedStatement s, Viaje v, int desde) throws
             s.setBoolean(desde + 5, van.isRequiereAyudaCarga());
         }
 }
+
+
+private long contar(String sql, String valor ) throws PersistenciaException{
+        try(Connection c = ConexionBD.getConnection();
+            PreparedStatement s = c.prepareStatement(sql)){
+            s.setString(1, valor);
+            try (ResultSet r = s.executeQuery()){
+                return r.next() ? r.getLong(1) : 0;
+            }
+        } catch (SQLException e){
+            throw new PersistenciaException("No fue posible consultar los viajes",e );
+        }
+    }
 
 
 }

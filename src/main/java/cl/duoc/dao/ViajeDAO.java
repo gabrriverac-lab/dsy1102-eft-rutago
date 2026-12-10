@@ -12,7 +12,7 @@ public interface ViajeDAO {
 
     void eliminar(String id) throws PersistenciaException;
 
-    long contarPasajeros(String ruta) throws PersistenciaException;
+    long contarPasajeros(String rut) throws PersistenciaException;
 
     long contarActivosPorTipos(String tipo) throws PersistenciaException;
 
