@@ -87,6 +87,8 @@ public class MySqlViajeDAO implements ViajeDAO {
         }
     }
 
+
+
     @Override
     public void actualizar(Viaje v) throws PersistenciaException {
         try(Connection c = ConexionBD.getConnection();
@@ -125,6 +127,20 @@ public class MySqlViajeDAO implements ViajeDAO {
     }
 
 
+    private long contar(String sql, String valor ) throws PersistenciaException{
+        try(Connection c = ConexionBD.getConnection();
+            PreparedStatement s = c.prepareStatement(sql)){
+            s.setString(1, valor);
+            try (ResultSet r = s.executeQuery()){
+                return r.next() ? r.getLong(1) : 0;
+            }
+        } catch (SQLException e){
+            throw new PersistenciaException("No fue posible consultar los viajes",e );
+        }
+    }
+
+
+
     private void asignarDatosDelTipo(PreparedStatement s, Viaje v, int desde) throws SQLException{
         s.setNull(desde, Types.INTEGER);
         s.setNull(desde + 1, Types.VARCHAR);
@@ -146,17 +162,6 @@ public class MySqlViajeDAO implements ViajeDAO {
     }
 
 
-    private long contar(String sql, String valor ) throws PersistenciaException{
-        try(Connection c = ConexionBD.getConnection();
-            PreparedStatement s = c.prepareStatement(sql)){
-            s.setString(1, valor);
-            try (ResultSet r = s.executeQuery()){
-                return r.next() ? r.getLong(1) : 0;
-            }
-        } catch (SQLException e){
-            throw new PersistenciaException("No fue posible consultar los viajes",e );
-        }
-    }
 
 
 }
