@@ -121,11 +121,11 @@ public class MySqlViajeDAO implements ViajeDAO {
     @Override
     public long contarActivosPorTipos(String tipo) throws PersistenciaException {
         return contar("SELECT COUNT (*) FROM viaje v JOIN tipo_viaje t ON v,id_tipo = t-id_tipo"+
-                        "WHERE t.descripcion = ? AND v.estado <> 'Finalizado", tipo);
+                "WHERE t.descripcion = ? AND v.estado <> 'Finalizado", tipo);
     }
 
 
-private void asignarDatosDelTipo(PreparedStatement s, Viaje v, int desde) throws SQLException{
+    private void asignarDatosDelTipo(PreparedStatement s, Viaje v, int desde) throws SQLException{
         s.setNull(desde, Types.INTEGER);
         s.setNull(desde + 1, Types.VARCHAR);
         s.setNull(desde + 2, Types.VARCHAR);
@@ -143,10 +143,10 @@ private void asignarDatosDelTipo(PreparedStatement s, Viaje v, int desde) throws
             s.setInt(desde + 4, van.getCantidadMaletas());
             s.setBoolean(desde + 5, van.isRequiereAyudaCarga());
         }
-}
+    }
 
 
-private long contar(String sql, String valor ) throws PersistenciaException{
+    private long contar(String sql, String valor ) throws PersistenciaException{
         try(Connection c = ConexionBD.getConnection();
             PreparedStatement s = c.prepareStatement(sql)){
             s.setString(1, valor);
