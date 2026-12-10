@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.sql.Types;
 
-public class MySqlViajeDAO implements ViajeDAO {
+public class    MySqlViajeDAO implements ViajeDAO {
 
     private static final String SQL_OBTENER = """
             SELECT v.id_viaje, v.rut_pasajero, t.descripcion AS tipo, v.distancia_km, v.destino, v.estado,
