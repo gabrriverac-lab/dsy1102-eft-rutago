@@ -4,7 +4,7 @@ import java.util.List;
 
 public interface ViajeDAO {
 
-    List<Viaje> ontenerTodos() throws PersistenciaException;
+    List<Viaje> obtenerTodos() throws PersistenciaException;
 
     void insertar(Viaje viaje) throws PersistenciaException;
 

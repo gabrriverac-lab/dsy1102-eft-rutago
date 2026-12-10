@@ -12,6 +12,7 @@ import java.sql.SQLException;
 import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.ArrayList;
 import java.util.List;
+import java.sql.Types;
 
 public class MySqlViajeDAO implements ViajeDAO {
 
@@ -66,6 +67,46 @@ public class MySqlViajeDAO implements ViajeDAO {
             throw new PersistenciaException("No fue posible encontrar los viajes", e);
         }
     }
+
+    @Override
+    public void insertar(Viaje v) throws PersistenciaException {
+        try(Connection c = ConexionBD.getConnection();
+            PreparedStatement s =  c.prepareStatement(SQL_INSERTAR)){
+            s.setString(1, v.getId());
+            s.setString(2, v.getRutPasajero());
+            s.setString(3, v.getTipo());
+            s.setDouble(4, v.getDistanciaKm());
+            s.setString(5, v.getDestino());
+            s.setString(6, v.getEstado());
+            asignarDatosDelTipo(s, v, 7);
+            s.executeUpdate();
+        }catch (SQLIntegrityConstraintViolationException e){
+            throw new PersistenciaException("Ya existe un viaje con este id", e);
+        }catch (SQLException e){
+            throw new PersistenciaException("No se pudo insertar el viaje.", e);
+        }
+    }
+
+
+private void asignarDatosDelTipo(PreparedStatement s, Viaje v, int desde) throws SQLException{
+        s.setNull(desde, Types.INTEGER);
+        s.setNull(desde + 1, Types.VARCHAR);
+        s.setNull(desde + 2, Types.VARCHAR);
+        s.setNull(desde + 3, Types.VARCHAR);
+        s.setNull(desde + 4, Types.VARCHAR);
+        s.setNull(desde + 5, Types.VARCHAR);
+
+        if(v instanceof ViajeEstandar e){
+            s.setInt(desde, e.getCantiadadPasajeros());
+            s.setString(desde + 1, e.getMetodoPago());
+        }else if(v instanceof ViajePrioritario p){
+            s.setString(desde + 2, p.getNivelUrgencia());
+            s.setInt(desde + 3, p.getTiempoMaximoEspera());
+        }else if (v instanceof ViajeVan van){
+            s.setInt(desde + 4, van.getCantidadMaletas());
+            s.setBoolean(desde + 5, van.isRequiereAyudaCarga());
+        }
+}
 
 
 }
