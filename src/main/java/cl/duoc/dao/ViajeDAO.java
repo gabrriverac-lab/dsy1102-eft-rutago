@@ -8,7 +8,7 @@ public interface ViajeDAO {
 
     void insertar(Viaje viaje) throws PersistenciaException;
 
-    void actualizar(Viaje viaje) throws PersistenciaException; //Cristobal tienes que revisar si esta bn
+    void actualizar(Viaje viaje) throws PersistenciaException;
 
     void eliminar(String id) throws PersistenciaException;
 
