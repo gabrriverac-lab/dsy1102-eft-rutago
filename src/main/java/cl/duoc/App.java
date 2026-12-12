@@ -11,7 +11,7 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws Exception{
-        stage.setScene(new Scene(FXMLLoader.load(App.class.getResource("view/main-voew-fxml"))));
+        stage.setScene(new Scene(FXMLLoader.load(App.class.getResource("view/main-view.fxml"))));
         stage.setTitle("RutaGo");
         stage.show();
     }

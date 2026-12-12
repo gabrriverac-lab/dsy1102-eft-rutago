@@ -49,6 +49,7 @@ public abstract class Viaje implements Despachable{
         if (destino == null || destino.trim().length() < 5){
             throw new IllegalArgumentException("El destino debe tener al menos 5 caracteres.");
         }
+        this.destino = destino.trim();
     }
 
     public String getEstado(){

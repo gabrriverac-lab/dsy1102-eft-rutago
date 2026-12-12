@@ -28,7 +28,7 @@ public class MySqlPasajeroDAO implements PasajeroDAO {
     @Override
     public void insertar(Pasajero p) throws PersistenciaException {
        try(Connection c = ConexionBD.getConnection();
-            PreparedStatement s = c.prepareStatement("INSERT INTO  pasajero(rut, nombre_completo. telefono) VALUES (?,? , ?)")){
+            PreparedStatement s = c.prepareStatement("INSERT INTO  pasajero (rut, nombre_completo, telefono) VALUES (?, ? , ?)")){
             s.setString(1, p.getRut());
             s.setString(2, p.getNombreCompleto());
             s.setString(3, p.getTelefono());
@@ -41,7 +41,7 @@ public class MySqlPasajeroDAO implements PasajeroDAO {
     @Override
     public void actualizar(Pasajero p) throws PersistenciaException {
         try(Connection c = ConexionBD.getConnection();
-            PreparedStatement s = c.prepareStatement("UPDATE pasajero SET nombre_completo = ?, telefonk = ?, WHERE rut = ?")){
+            PreparedStatement s = c.prepareStatement("UPDATE pasajero SET nombre_completo = ?, telefono = ?, WHERE rut = ?")){
             s.setString(1, p.getNombreCompleto());
             s.setString(2, p.getTelefono());
             s.setString(3, p.getRut());
@@ -53,7 +53,7 @@ public class MySqlPasajeroDAO implements PasajeroDAO {
     @Override
     public void eliminar(Pasajero p) throws PersistenciaException {
         try(Connection c = ConexionBD.getConnection();
-            PreparedStatement s = c.prepareStatement("SELECT FROM pasajero WHERE rur = ?")) {
+            PreparedStatement s = c.prepareStatement("DELETE FROM pasajero WHERE rur = ?")) {
             s.setString(1, p.getRut());
             s.executeUpdate();
         }catch (SQLIntegrityConstraintViolationException e){

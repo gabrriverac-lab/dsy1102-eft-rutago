@@ -1,10 +1,9 @@
 package cl.duoc.controller;
 import cl.duoc.App;
 import cl.duoc.dao.MySqlPasajeroDAO;
-import cl.duoc.dao.MySqlViajeDAO;
-import cl.duoc.dao.PasajeroDAO;
+import cl.duoc.repository.PasajeroRepository;
+import cl.duoc.repository.ViajeRepository;
 import cl.duoc.dao.PersistenciaException;
-import cl.duoc.dao.ViajeDAO;
 import cl.duoc.model.Pasajero;
 import cl.duoc.model.Viaje;
 import cl.duoc.model.ViajeEstandar;
@@ -28,8 +27,8 @@ import java.io.IOException;
 
 public class MainController {
 
-    private final ViajeDAO viajeDAO = new MySqlViajeDAO();
-    private final PasajeroDAO pasajeroDAO = new MySqlPasajeroDAO();
+    private final ViajeRepository viajeRepository = new ViajeRepository();
+    private final PasajeroRepository pasajeroRepository = new PasajeroRepository();
 
     @FXML private TextField txtId;
     @FXML private ComboBox<Pasajero> cbPasajero;
@@ -76,7 +75,7 @@ public class MainController {
 
         limpiar();
         try{
-            cbPasajero.getItems().setAll(pasajeroDAO.obtenerTodos());
+            cbPasajero.getItems().setAll(pasajeroRepository.obtenerTodos());
         }catch(PersistenciaException e){
             mostrar(e.getMessage(), false);
         }
@@ -89,14 +88,13 @@ public class MainController {
         try {
             Viaje v = crearDesdeFormulario();
             if (enEdicion == null) {
-                if (viajeDAO.contarPasajeros(v.getRutPasajero()) >= Pasajero.MAX_VIAJES) {
-                    throw new IllegalArgumentException("El pasajero excede el maximo");
-                }
-                if (!v.confirmarAsignacion(viajeDAO.contarActivosPorTipos(v.getTipo()))) {
-                    throw new IllegalArgumentException("Sin disponibilidad para ese viaje");
-                }
-                viajeDAO.insertar(v);
-                mostrar("Viaje" + v.getId() + " actualizado", true);
+                viajeRepository.registrar(v);
+                mostrar("Registrado exitosamente", true);
+                }else{
+                v.setEstados(enEdicion.getEstado());
+                viajeRepository.actualizar(v);
+                mostrar("Registrado exitosamente", true);
+
             }
             limpiar();
             cargarTabla();
@@ -155,7 +153,7 @@ public class MainController {
             return;
         }
         try{
-            viajeDAO.eliminar(v.getId());
+            viajeRepository.eliminar(v.getId());
             limpiar();
             cargarTabla();
             mostrar("Viaje" + v.getId() + "eliminado", true);
@@ -177,7 +175,7 @@ public class MainController {
         }
         try {
             v.setEstados(siguiente);
-            viajeDAO.actualizar(v);
+            viajeRepository.actualizar(v);
             mostrar("El viaje" + v.getId() + "esta" + siguiente, true);
         }catch (PersistenciaException e){
             mostrar(e.getMessage(), false);
@@ -238,7 +236,7 @@ public class MainController {
 
     private void cargarTabla() {
         try {
-            tabla.getItems().setAll(viajeDAO.obtenerTodos());
+            tabla.getItems().setAll(viajeRepository.obtenerTodos());
         }catch (PersistenciaException e){
             tabla.getItems().clear();
             mostrar(e.getMessage(), false);
@@ -283,4 +281,3 @@ public class MainController {
     }
 
 }
-
