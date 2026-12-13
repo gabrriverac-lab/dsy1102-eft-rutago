@@ -114,7 +114,7 @@ public class MainController {
        }
        enEdicion = v;
        txtId.setText(v.getId());
-       txtId.setEditable(true);
+       txtId.setDisable(true);
 
        for(Pasajero p : cbPasajero.getItems()){
            if(p.getRut().equals(v.getRutPasajero())){
@@ -251,7 +251,7 @@ public class MainController {
         cbMetodoPago.setDisable(!estandar);
         cbNivelUrgencia.setDisable(!prioritario);
         txtCantidadMaletas.setDisable(!prioritario);
-        txtCantidadMaletas.setDisable(!van);
+        txtTiempoEspera.setDisable(!prioritario);
         cbAyudaCarga.setDisable(!van);
 
     }

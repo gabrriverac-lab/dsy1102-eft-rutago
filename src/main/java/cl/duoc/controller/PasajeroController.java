@@ -1,8 +1,6 @@
 package cl.duoc.controller;
 
 import cl.duoc.App;
-import cl.duoc.dao.MySqlPasajeroDAO;
-import cl.duoc.dao.PasajeroDAO;
 import cl.duoc.dao.PersistenciaException;
 import cl.duoc.model.Pasajero;
 import cl.duoc.repository.PasajeroRepository;
@@ -105,7 +103,6 @@ public class PasajeroController {
     private void limpiar(){
         editando = false;
         txtRut.setDisable(false);
-        txtNombre.clear();
         txtNombre.clear();
         txtTelefono.clear();
         btnRegistrar.setText("Registrar");

@@ -35,7 +35,7 @@ public class    MySqlViajeDAO implements ViajeDAO {
     private static final String SQL_ACTUALIZAR = """
             UPDATE viaje SET distancia_km = ?, destino = ?, estado = ?,
                              cantidad_pasajeros = ? , metodo_pago = ?, nivel_urgencia = ?,
-                             tiempo_max_espera = ?, cantidad, metodo_pago = ?, requiere_ayuda_carga = ?
+                             tiempo_max_espera = ?, cantidad_maletas = ?, metodo_pago = ?, requiere_ayuda_carga = ?
             WHERE id_viaje = ?
             """;
 
@@ -122,8 +122,8 @@ public class    MySqlViajeDAO implements ViajeDAO {
 
     @Override
     public long contarActivosPorTipos(String tipo) throws PersistenciaException {
-        return contar("SELECT COUNT (*) FROM viaje v JOIN tipo_viaje t ON v,id_tipo = t-id_tipo"+
-                "WHERE t.descripcion = ? AND v.estado <> 'Finalizado", tipo);
+        return contar("SELECT COUNT (*) FROM viaje v JOIN tipo_viaje t ON v.id_tipo = t.id_tipo"+
+                "WHERE t.descripcion = ? AND v.estado <> 'Finalizado'", tipo);
     }
 
 
@@ -145,9 +145,9 @@ public class    MySqlViajeDAO implements ViajeDAO {
         s.setNull(desde, Types.INTEGER);
         s.setNull(desde + 1, Types.VARCHAR);
         s.setNull(desde + 2, Types.VARCHAR);
-        s.setNull(desde + 3, Types.VARCHAR);
-        s.setNull(desde + 4, Types.VARCHAR);
-        s.setNull(desde + 5, Types.VARCHAR);
+        s.setNull(desde + 3, Types.INTEGER);
+        s.setNull(desde + 4, Types.INTEGER);
+        s.setNull(desde + 5, Types.BOOLEAN);
 
         if(v instanceof ViajeEstandar e){
             s.setInt(desde, e.getCantiadadPasajeros());

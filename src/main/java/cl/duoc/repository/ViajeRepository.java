@@ -16,7 +16,7 @@ public class ViajeRepository {
     }
 
     public void registrar(Viaje v) throws PersistenciaException{
-        if(dao.contarPasajeros(v.getId()) >= Pasajero.MAX_VIAJES){
+        if(dao.contarPasajeros(v.getRutPasajero()) >= Pasajero.MAX_VIAJES){
             throw new IllegalArgumentException("El pasajero excede el maximo");
         }
         if (!v.confirmarAsignacion(dao.contarActivosPorTipos(v.getTipo()))) {
