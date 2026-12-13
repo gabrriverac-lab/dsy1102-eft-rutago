@@ -6,7 +6,7 @@ public class ViajeEstandar extends Viaje{
 
 
     public static final String TIPO = "Viaje Estándar";
-    public static final List<String> METODOS_PAGO = List.of("efectivo","Tarjeta","Trasferencia");
+    public static final List<String> METODOS_PAGO = List.of("Efectivo","Tarjeta","Transferencia");
 
     private int cantiadadPasajeros;
     private String metodoPago;

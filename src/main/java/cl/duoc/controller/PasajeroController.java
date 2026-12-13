@@ -33,7 +33,7 @@ public class PasajeroController {
     @FXML
     private void initialize() {
         colRut.setCellValueFactory(new PropertyValueFactory<>("rut"));
-        colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+        colNombre.setCellValueFactory(new PropertyValueFactory<>("nombreCompleto"));
         colTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
         cargarTabla();
     }

@@ -18,7 +18,7 @@ CREATE TABLE pasajero(
 
 
 CREATE TABLE viaje(
-    id_viaje                VARCHAR(7)      NOT NULL NOT NULL PRIMARY KEY ,
+    id_viaje                VARCHAR(7)      NOT NULL NOT NULL PRIMARY KEY,
     rut_pasajero            VARCHAR(10)     NOT NULL,
     id_tipo                 INT             NOT NULL,
     distancia_km            DECIMAL(6,2)    NOT NULL,
@@ -35,6 +35,6 @@ CREATE TABLE viaje(
 );
 
 
-INSERT INTO tipo_viaje (id_tipo, descripcion) VALUES (1, 'Viaje estandar');
+INSERT INTO tipo_viaje (id_tipo, descripcion) VALUES (1, 'Viaje Estándar');
 INSERT INTO tipo_viaje (id_tipo, descripcion) VALUES (2, 'Viaje Prioritario');
 INSERT INTO tipo_viaje (id_tipo, descripcion) VALUES (3, 'Viaje Van');

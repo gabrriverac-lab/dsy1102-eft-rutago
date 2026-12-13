@@ -62,7 +62,7 @@ public class MainController {
         cbCantidadPasajeros.getItems().addAll(1,2,3,4);
         cbMetodoPago.getItems().addAll(ViajeEstandar.METODOS_PAGO);
         cbNivelUrgencia.getItems().addAll(ViajePrioritario.NIVELES_URGENCIA);
-        cbAyudaCarga.getItems().addAll("Si", "No");
+        cbAyudaCarga.getItems().addAll("Sí", "No");
 
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colPasajero.setCellValueFactory(new PropertyValueFactory<>("rutPasajero"));
@@ -137,7 +137,7 @@ public class MainController {
        } else if (v instanceof ViajeVan van) {
            txtCantidadMaletas.setText(String.valueOf(van.getCantidadMaletas()));
            if(van.isRequiereAyudaCarga()){
-               cbAyudaCarga.setValue("Si");
+               cbAyudaCarga.setValue("Sí");
            }else{
                cbAyudaCarga.setValue("No");
            }
@@ -213,7 +213,7 @@ public class MainController {
                     elegido(cbNivelUrgencia, "el nivel de urgencia"), Integer.parseInt(txtTiempoEspera.getText().trim()));
             default ->  new ViajeVan(id, rut, km, destino,
                     Integer.parseInt(txtCantidadMaletas.getText().trim()),
-                    "Si".equals(elegido(cbAyudaCarga, "requiere ayuda de carga")));
+                    "Sí".equals(elegido(cbAyudaCarga, "requiere ayuda de carga")));
 
         };
 
@@ -250,7 +250,7 @@ public class MainController {
         cbCantidadPasajeros.setDisable(!estandar);
         cbMetodoPago.setDisable(!estandar);
         cbNivelUrgencia.setDisable(!prioritario);
-        txtCantidadMaletas.setDisable(!prioritario);
+        txtCantidadMaletas.setDisable(!van);
         txtTiempoEspera.setDisable(!prioritario);
         cbAyudaCarga.setDisable(!van);
 

@@ -41,7 +41,7 @@ public class MySqlPasajeroDAO implements PasajeroDAO {
     @Override
     public void actualizar(Pasajero p) throws PersistenciaException {
         try(Connection c = ConexionBD.getConnection();
-            PreparedStatement s = c.prepareStatement("UPDATE pasajero SET nombre_completo = ?, telefono = ?, WHERE rut = ?")){
+            PreparedStatement s = c.prepareStatement("UPDATE pasajero SET nombre_completo = ?, telefono = ? WHERE rut = ?")){
             s.setString(1, p.getNombreCompleto());
             s.setString(2, p.getTelefono());
             s.setString(3, p.getRut());
@@ -53,7 +53,7 @@ public class MySqlPasajeroDAO implements PasajeroDAO {
     @Override
     public void eliminar(Pasajero p) throws PersistenciaException {
         try(Connection c = ConexionBD.getConnection();
-            PreparedStatement s = c.prepareStatement("DELETE FROM pasajero WHERE rur = ?")) {
+            PreparedStatement s = c.prepareStatement("DELETE FROM pasajero WHERE rut = ?")) {
             s.setString(1, p.getRut());
             s.executeUpdate();
         }catch (SQLIntegrityConstraintViolationException e){
