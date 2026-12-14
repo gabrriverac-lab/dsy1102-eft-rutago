@@ -122,7 +122,7 @@ public class    MySqlViajeDAO implements ViajeDAO {
 
     @Override
     public long contarActivosPorTipos(String tipo) throws PersistenciaException {
-        return contar("SELECT COUNT (*) FROM viaje v JOIN tipo_viaje t ON v.id_tipo = t.id_tipo "+
+        return contar("SELECT COUNT(*) FROM viaje v JOIN tipo_viaje t ON v.id_tipo = t.id_tipo "+
                 "WHERE t.descripcion = ? AND v.estado <> 'Finalizado'", tipo);
     }
 
