@@ -52,7 +52,7 @@
                         <Label text="Prioritario: urgencia" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
                         <ComboBox fx:id="cbNivelUrgencia" maxWidth="Infinity" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
                         <Label text="Prioritario: espera (min)" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
-                        <TextField fx:id="txtTiempoEspera" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+                        <TextField fx:id="txtTiempoEspera." GridPane.rowIndex="8" GridPane.columnIndex="1"/>
 
                         <Label text="Van: maletas grandes" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
                         <TextField fx:id="txtCantidadMaletas" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
